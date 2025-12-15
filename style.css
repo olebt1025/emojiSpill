@@ -1,0 +1,52 @@
+
+/* Colors
+~Hunter Green #386641
+~Sage Green #6a994e
+~Yellow Green #a7c957
+~Champagne Mist #f2e8cf
+~Blushed Brick #bc4749 */
+
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+header{
+    background:#6a994e ;
+}
+
+h1{
+    border: #386641 solid 4px;
+    border-radius: 10px;
+    width: 400px;
+    margin: auto;
+}
+
+h1:hover{
+    background:#9fbe54;
+}
+
+body{
+    text-align: center;
+    background:#a7c957 ;
+    color:#f2e8cf ;
+    font-family: "Ranchers", sans-serif;
+    line-height: 1.5;
+    letter-spacing:.1rem;
+}
+
+#gameBoard{
+    display: grid;
+    margin:  100px auto;
+    width: 500px;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(4, 200px);
+    gap: 10px;
+}
+
+div{
+    border: #386641 solid 5px;
+}
+

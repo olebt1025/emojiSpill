@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Ranchers&display=swap" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="./assets/images/emoji.png" type="image/x-icon">
+    <link rel="stylesheet" href="style.css">
+    <script src="./script.js" defer ></script>
+    <title>Emoji Madness</title>
+</head>
+<body>
+
+    <header>
+
+        <h1 id="title">
+           <audio id="h1Audio" src="./assets/sounds/longFart.mp3"></audio> Emoji Madness!!!
+        </h1>
+        <h2>
+            Find the pairs. . . IDIOT!
+        </h2>
+    </header>
+
+    <main>
+        <button onclick="startGame(6)">Easy</button>
+        <button onclick="startGame(12)">Medium</button>
+        <button onclick="startGame(50)">Hard</button>
+
+        <section>
+            <div id="gameBoard">
+                
+            </div>
+
+            <button>
+                <h3>Restart</h3>
+            </button>
+
+            <footer>
+                <p>
+                    Written by Ole! feat: chatGPT
+                </p>
+            </footer>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
