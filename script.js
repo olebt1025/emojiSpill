@@ -1,3 +1,4 @@
+//plays audio when hovering the h1 element.
 var audio = document.getElementById("h1Audio");
 var hoverElement = document.getElementById("title");
 
