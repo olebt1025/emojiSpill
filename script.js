@@ -1,3 +1,7 @@
+
+let score = 0;
+const scoreEl = document.getElementById("score");
+
 //plays audio when hovering the h1 element.
 var audio = document.getElementById("h1Audio");
 var hoverElement = document.getElementById("title");
@@ -7,16 +11,17 @@ hoverElement.addEventListener('mouseenter', function(){
 });
 
 hoverElement.addEventListener('mouseleave', function() {
-    audio.onpause();
+    audio.pause();
     audio.currentTime = 0;
 });
 
 
+
 // an array holding all the images for our game, they will be copied to make pairs.
-const allImages = ["💩", "😘", "🥳", "🌆"];
+const allImages = ["💩", "😘", "🥳", "🌆","💕","👌","😍","🤣","😂","🤞","😎","🤷‍♂️","😁","😶‍🌫️","🥶","😰","🤡","🐶","😺","🦒","🐻","🐼","🦓","🐃","🦑","🦃","🐝","🦂","⛷️","🎃","🛒","🪮","💋","🏀","🥌","🎯","🥅","🪆","🎤","📢","🥁","🩻","🎥","💻","🔍","📹","📺","💵","🕰️","🖍️"];
 
 
-//function to make the gameboard and sorting them into random slots in the grid
+
 function generateBoard(pairCount) {
   const chosen = allImages.slice(0, pairCount);
 
@@ -24,32 +29,45 @@ function generateBoard(pairCount) {
   return cards.sort(() => Math.random() - 0.5);
 }
 
-//here we make a box for each card and call the flip function when clicking a box in the grid.
 const grid = document.getElementById("gameBoard");
 
 function renderBoard(cards) {
   grid.innerHTML = "";
 
   cards.forEach(value => {
-    const card = document.createElement("div");
+    const card = document.createElement("button");
     card.className = "card";
-    card.textContent = "❓";
+    
+    card.innerHTML = `
+    <div class = "card-inner">
+        <div class = "card-front">❓</div>
+        <div class = "card-back">${value}</div>
+    </div>`;
 
     card.addEventListener("click", () => flipCard(card, value));
+    grid.appendChild(card);
+
+    card.addEventListener("keydown", e => handleKey(e, card));
+
+    card.addEventListener("click", () => flipCard(card, symbol));
+
     grid.appendChild(card);
   });
 }
 
 let openCards = [];
-let busy = false;
+let locked = false;
 
 
 
 function flipCard(card, value) {
-  if (busy || openCards.length === 2) return;
+  if (locked || card.classList.contains("flipped")) return;
 
-  card.textContent = value;
-  openCards.push(card);
+  flipSound.currentTime = 0;
+  flipSound.play();
+
+  card.classList.add("flipped");
+  openCards.push({card, value});
 
   if (openCards.length === 2) {
     checkMatch();
@@ -57,24 +75,42 @@ function flipCard(card, value) {
 }
 
 function checkMatch() {
-  busy = true;
+  locked = true;
 
-  const [a, b] = openCards;
+  const [first, second] = openCards;
 
-  if (a.textContent === b.textContent) {
+  if (first.value === second.value) {
+    matchSound.play();
     openCards = [];
-    busy = false;
+    locked = false;
   } else {
+    failSound.play();
+
     setTimeout(() => {
-      a.textContent = "❓";
-      b.textContent = "❓";
+      first.card.classList.remove("flipped");
+      second.card.classList.remove("flipped");
       openCards = [];
-      busy = false;
-    }, 800);
+      locked = false;
+    }, 900);
   }
+
+  if (first.value === second.value) {
+  matchSound.play();
+
+  score++; // add 1 point
+
+  scoreEl.textContent = score;
+
+  openCards = [];
+  locked = false;
+}
+
 }
 
 function startGame(pairs) {
   const cards = generateBoard(pairs);
   renderBoard(cards);
 }
+
+
+

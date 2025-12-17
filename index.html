@@ -24,28 +24,29 @@
     </header>
 
     <main>
-        <button onclick="startGame(6)">Easy</button>
-        <button onclick="startGame(12)">Medium</button>
-        <button onclick="startGame(50)">Hard</button>
+        <div id="controls">
+            <button class="diffBtn" id="noobBtn" onclick="startGame(6)">Noob</button>
+            <button class="diffBtn" id="casualBtn" onclick="startGame(12)">Casual</button>
+            <button class="diffBtn" id="tryhardBtn" onclick="startGame(50)">Tryhard</button>
+        </div>
 
-        <section>
-            <section id="gameBoard">
-                
-            </section>
-
-            <button>
-                <h3>Restart</h3>
-            </button>
-
-            <footer>
-                <p>
-                    Written by Ole! feat: chatGPT
-                </p>
-            </footer>
-
+        <div id="scoreboard">
+            Score: <span id="score">0</span>
+        </div>
+        <section id="gameBoard">
+            
         </section>
 
+        
+        <audio id="flipSound" src="./assets/sounds/flipSound.mp3"></audio>
+        <audio id="matchSound" src="./assets/sounds/winSound.mp3"></audio>
+        <audio id="failSound" src="./assets/sounds/longFart.mp3"></audio>
     </main>
-
+    
+    <footer>
+        <p>
+            Written by Ole! feat: chatGPT
+        </p>
+    </footer>
 </body>
 </html>
