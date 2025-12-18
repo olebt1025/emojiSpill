@@ -1,7 +1,3 @@
-
-let score = 0;
-const scoreEl = document.getElementById("score");
-
 //plays audio when hovering the h1 element.
 var audio = document.getElementById("h1Audio");
 var hoverElement = document.getElementById("title");
@@ -14,7 +10,6 @@ hoverElement.addEventListener('mouseleave', function() {
     audio.pause();
     audio.currentTime = 0;
 });
-
 
 
 // an array holding all the images for our game, they will be copied to make pairs.
@@ -49,7 +44,7 @@ function renderBoard(cards) {
 
     card.addEventListener("keydown", e => handleKey(e, card));
 
-    card.addEventListener("click", () => flipCard(card, symbol));
+    card.addEventListener("click", () => flipCard(card, value));
 
     grid.appendChild(card);
   });
@@ -59,58 +54,46 @@ let openCards = [];
 let locked = false;
 
 
-
 function flipCard(card, value) {
-  if (locked || card.classList.contains("flipped")) return;
+   if (card.classList.contains("flipped")) return;
 
-  flipSound.currentTime = 0;
-  flipSound.play();
+  
+   flipSound.currentTime = 0;
+   flipSound.play();
 
-  card.classList.add("flipped");
-  openCards.push({card, value});
+   card.classList.add("flipped");
+   openCards.push({card, value});
 
-  if (openCards.length === 2) {
-    checkMatch();
-  }
-}
+   if (openCards.length === 2) {
+     checkMatch();
+   }
+  
 
-function checkMatch() {
-  locked = true;
+ }
 
-  const [first, second] = openCards;
+ function checkMatch() {
+   locked = true;
 
-  if (first.value === second.value) {
-    matchSound.play();
-    openCards = [];
-    locked = false;
-  } else {
-    failSound.play();
+   const [first, second] = openCards;
 
-    setTimeout(() => {
-      first.card.classList.remove("flipped");
-      second.card.classList.remove("flipped");
-      openCards = [];
-      locked = false;
-    }, 900);
-  }
+   if (first.value === second.value) {
+     matchSound.play();
+     openCards = [];
+     locked = false;
+   } else {
+     failSound.play();
 
-  if (first.value === second.value) {
-  matchSound.play();
+     setTimeout(() => {
+       first.card.classList.remove("flipped");
+       second.card.classList.remove("flipped");
+       openCards = [];
+       locked = false;
+     }, 900);
+   }
+ }
 
-  score++; // add 1 point
-
-  scoreEl.textContent = score;
-
-  openCards = [];
-  locked = false;
-}
-
-}
-
-function startGame(pairs) {
+  function startGame(pairs) {
   const cards = generateBoard(pairs);
-  renderBoard(cards);
-}
-
+  renderBoard(cards); }
 
 

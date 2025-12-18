@@ -1,0 +1,9 @@
+Goal of the game is to find all pairs before the timer runs out. points are given in seconds remaining. 
+
+if your time limit is 2min and u finish in 20seconds points = 100pts.
+
+You are given a view of the entire board before the timer begins.
+
+BONUS!
+display highscore in local storage.
+This requires an input field for userName.

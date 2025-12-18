@@ -45,7 +45,6 @@ body{
 #gameBoard{
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
-    /* grid-template-rows: repeat(auto, 120px); */
     margin:  100px auto;
     justify-content: center;
     max-width: 1000px;
@@ -118,4 +117,5 @@ footer{
     bottom: 0;
     width: 100%;
 }
+
 
